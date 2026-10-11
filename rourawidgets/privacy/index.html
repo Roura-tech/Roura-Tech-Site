@@ -29,12 +29,13 @@ footer a{color:var(--muted)}
 <body>
 <header class="top"><a href="/">Roura Tech</a><nav><a href="/rourawidgets/">RouraWidgets</a><a href="/rourawidgets/support/">Support</a></nav></header>
 <main><h1>RouraWidgets Privacy Policy</h1>
-<p><strong>Effective:</strong> October 8, 2026
+<p><strong>Effective:</strong> October 11, 2026
 <strong>Provider:</strong> ROURA-IO LLC, a New Jersey limited liability company, publishing apps as Roura Tech ("we").
 <strong>Contact:</strong> support@roura.tech</p>
 <h2>The short version</h2>
 <ul>
-<li>No account, no ads, no tracking and no analytics SDKs. We don't run servers that receive your data.</li>
+<li>No account, no ads, no tracking and no analytics SDKs.</li>
+<li>Our only server is the AI proxy. It passes your Describe a Widget and Generate Background requests to OpenAI and doesn't store what you send. The app asks before the first request, and you can turn it off in Settings → AI.</li>
 <li>Your designs, photos, notes, habits and focus history are stored on your device. If you turn on iCloud Sync, your design settings are also stored in your own iCloud account.</li>
 <li>A few features talk to Apple services, and only when you use them. They're listed below.</li>
 </ul>
@@ -42,14 +43,18 @@ footer a{color:var(--muted)}
 <p>These are kept in app storage shared with the RouraWidgets widget:</p>
 <ul>
 <li>widget designs, app choices, Shortcut names and website links</li>
+<li>Collections: which widgets are in each one, and the page and spot planned for each</li>
+<li>Focus profiles: which widgets switch to which designs while a Focus is on</li>
 <li>background photos, wallpaper crops and downloaded app icons</li>
-<li>design history, pinned notes, saved themes</li>
-<li>Focus Studio sessions and history, and Habit Board counts and streaks</li>
+<li>design history, pinned notes, saved Styles</li>
+<li>the description a generated background was made from, so a Style can reuse its mood</li>
+<li>how many AI builds and backgrounds you've used this month, so the app can show what's left</li>
+<li>Focus sessions and history, and Habit Board counts and streaks</li>
 </ul>
 <p>We never receive any of it.</p>
 <ul>
 <li><strong>Calendar and Reminders</strong> (optional, with your permission): widgets read upcoming events and reminders on your iPhone. Completing a reminder in the widget, or saving one in Quick Capture, updates it through Apple's Reminders. Your Apple account may sync it as you've set it up.</li>
-<li><strong>Health</strong> (optional, with your permission): the Wellness Board reads only today's steps and active energy. The totals are cached on your device so the widget can show them. They're never used for AI, public share links, backups or iCloud design sync. <em>Disconnect &amp; Clear Health</em> deletes the cache; manage access in the Health app. Widgets show information, not medical advice.</li>
+<li><strong>Health</strong> (optional, with your permission): the Wellness Board and Roura Day read only today's steps, active energy and water. The totals are cached on your device so the widget can show them. They're never used for AI, public share links, backups or iCloud design sync. <em>Disconnect &amp; Clear Health</em> deletes the cache; manage access in the Health app. Widgets show information, not medical advice.</li>
 <li><strong>Diagnostics</strong>: crash reports and widget status stay on your device unless you choose <em>Share Diagnostics</em>.</li>
 </ul>
 <h2>What leaves your device</h2>
@@ -88,16 +93,52 @@ footer a{color:var(--muted)}
 <td>Show local weather</td>
 </tr>
 <tr>
-<td>Describe a Widget</td>
+<td>Describe a Widget (after you allow it)</td>
+<td>Our AI proxy, then OpenAI</td>
+<td>What you type, and the widget you're changing: its name, layout, look and app names</td>
+<td>Design the layout</td>
+</tr>
+<tr>
+<td>Generate Background (after you allow it)</td>
+<td>Our AI proxy, then OpenAI</td>
+<td>The background description</td>
+<td>Create the artwork</td>
+</tr>
+<tr>
+<td>AI requests</td>
+<td>Apple App Attest</td>
+<td>An anonymous key Apple vouches for; no personal information</td>
+<td>Prove requests come from the real app, to stop abuse</td>
+</tr>
+<tr>
+<td>AI allowances</td>
+<td>Our AI proxy</td>
+<td>A plain request with no identifier, when the app opens</td>
+<td>Get the current Free and Pro allowances</td>
+</tr>
+<tr>
+<td>Pro's first month</td>
+<td>Nothing leaves the device</td>
+<td>The app reads your original purchase date from Apple on your iPhone</td>
+<td>Give Pro's larger first-month allowance</td>
+</tr>
+<tr>
+<td>Describe a Widget on devices without the AI proxy</td>
 <td>Apple's on-device model (or a built-in starter builder)</td>
 <td>Your description and a summary of the design</td>
 <td>Build the layout on your device</td>
 </tr>
 <tr>
-<td>Image backgrounds</td>
+<td>Image Playground (where offered)</td>
 <td>Apple Image Playground</td>
 <td>The image description you confirm</td>
 <td>Create artwork; Apple's own terms apply</td>
+</tr>
+<tr>
+<td>ChatGPT styles in Image Playground (only if you turn on Apple's ChatGPT extension)</td>
+<td>OpenAI, through Apple</td>
+<td>The image description, when you pick a ChatGPT style</td>
+<td>Apple's and OpenAI's terms apply; RouraWidgets doesn't control this</td>
 </tr>
 <tr>
 <td>Focus alerts (optional)</td>
@@ -113,9 +154,17 @@ footer a{color:var(--muted)}
 </tr>
 </tbody>
 </table>
+<h2>AI requests</h2>
+<ul>
+<li><strong>What's never sent:</strong> photos, wallpaper crops, Health data, notes, reminders, calendar events, your name or your Apple Account.</li>
+<li><strong>Our AI proxy</strong> runs on Cloudflare. It checks the request came from RouraWidgets, counts it against a daily limit, and forwards it to OpenAI. It keeps an anonymous per-install key and daily request counts (deleted after two days), and a running total of the month's AI cost, not the contents of your requests. Like any web service, Cloudflare sees your IP address while handling the request.</li>
+<li><strong>OpenAI</strong> answers the request. Under OpenAI's API terms it doesn't use API data to train its models; it may keep requests for up to 30 days to detect abuse. See openai.com/policies.</li>
+<li><strong>Turning it off:</strong> Settings → AI → Send Requests to OpenAI. The app asks again before the next AI request.</li>
+</ul>
 <h2>Sharing and backups</h2>
 <ul>
 <li><strong>Share links and pictures</strong> include the design: layout, look and app choices. They leave out photos, wallpaper crops, notes, Health, habit names and counts, calendar or list choices, and Shortcut names. A preview picture shows whatever is on screen, so check it before sharing.</li>
+<li><strong>Collection files</strong> include each widget's design, its page and spot, and backgrounds RouraWidgets made (AI or built-in artwork). They leave out your own photos, wallpaper crops, notes, Health, habits, calendar or list choices, and Shortcut names. Whoever imports one gets the widgets with their own preferred apps.</li>
 <li><strong>Private backups</strong> include designs, photos, icons, launch actions and notes. They leave out Health and purchases. A backup is a readable file, so keep it somewhere you trust.</li>
 </ul>
 <h2>Children</h2>
@@ -123,7 +172,7 @@ footer a{color:var(--muted)}
 <h2>Your choices</h2>
 <ul>
 <li>Edit or delete designs.</li>
-<li>Turn off iCloud Sync or App Store icons.</li>
+<li>Turn off iCloud Sync, App Store icons, or sending AI requests to OpenAI.</li>
 <li>Disconnect Health.</li>
 <li>Manage Calendar, Reminders, Location and Notifications in iOS Settings.</li>
 <li>Delete crash reports.</li>
