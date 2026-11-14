@@ -29,13 +29,13 @@ footer a{color:var(--muted)}
 <body>
 <header class="top"><a href="/">Roura Tech</a><nav><a href="/rourawidgets/">RouraWidgets</a><a href="/rourawidgets/support/">Support</a></nav></header>
 <main><h1>RouraWidgets Privacy Policy</h1>
-<p><strong>Effective:</strong> October 11, 2026
+<p><strong>Effective:</strong> October 11, 2026 (updated November 14, 2026: AI makes backgrounds only)
 <strong>Provider:</strong> ROURA-IO LLC, a New Jersey limited liability company, publishing apps as Roura Tech ("we").
 <strong>Contact:</strong> support@roura.tech</p>
 <h2>The short version</h2>
 <ul>
 <li>No account, no ads, no tracking and no analytics SDKs.</li>
-<li>Our only server is the AI proxy. It passes your Describe a Widget and Generate Background requests to OpenAI and doesn't store what you send. The app asks before the first request, and you can turn it off in Settings → AI.</li>
+<li>Our only server is the AI proxy. It passes your AI Background requests to OpenAI and doesn't store what you send. The app asks before the first request, and you can turn it off in Settings → AI.</li>
 <li>Your designs, photos, notes, habits and focus history are stored on your device. If you turn on iCloud Sync, your design settings are also stored in your own iCloud account.</li>
 <li>A few features talk to Apple services, and only when you use them. They're listed below.</li>
 </ul>
@@ -54,7 +54,7 @@ footer a{color:var(--muted)}
 <p>We never receive any of it.</p>
 <ul>
 <li><strong>Calendar and Reminders</strong> (optional, with your permission): widgets read upcoming events and reminders on your iPhone. Completing a reminder in the widget, or saving one in Quick Capture, updates it through Apple's Reminders. Your Apple account may sync it as you've set it up.</li>
-<li><strong>Health</strong> (optional, with your permission): the Wellness Board and Roura Day read only today's steps, active energy and water. The totals are cached on your device so the widget can show them. They're never used for AI, public share links, backups or iCloud design sync. <em>Disconnect &amp; Clear Health</em> deletes the cache; manage access in the Health app. Widgets show information, not medical advice.</li>
+<li><strong>Apple Health</strong> (optional, with your permission, through HealthKit): the Wellness Board and Day Board read only today's steps, active energy and water. RouraWidgets never writes to Apple Health. The totals are cached on your device so the widget can show them. They're never used for AI, public share links, backups or iCloud design sync. <em>Settings › Apple Health › Disconnect &amp; Clear Health Data</em> deletes the cache; manage access in the Health app. Widgets show information, not medical advice.</li>
 <li><strong>Diagnostics</strong>: crash reports and widget status stay on your device unless you choose <em>Share Diagnostics</em>.</li>
 </ul>
 <h2>What leaves your device</h2>
@@ -93,16 +93,10 @@ footer a{color:var(--muted)}
 <td>Show local weather</td>
 </tr>
 <tr>
-<td>Describe a Widget (after you allow it)</td>
+<td>AI Background (after you allow it)</td>
 <td>Our AI proxy, then OpenAI</td>
-<td>What you type, and the widget you're changing: its name, layout, look and app names</td>
-<td>Design the layout</td>
-</tr>
-<tr>
-<td>Generate Background (after you allow it)</td>
-<td>Our AI proxy, then OpenAI</td>
-<td>The background description</td>
-<td>Create the artwork</td>
+<td>The background description you type and the widget's size. Never your apps, layout, photos, Health data or notes.</td>
+<td>Create the background artwork</td>
 </tr>
 <tr>
 <td>AI requests</td>
@@ -121,12 +115,6 @@ footer a{color:var(--muted)}
 <td>Nothing leaves the device</td>
 <td>The app reads your original purchase date from Apple on your iPhone</td>
 <td>Give Pro's larger first-month allowance</td>
-</tr>
-<tr>
-<td>Describe a Widget on devices without the AI proxy</td>
-<td>Apple's on-device model (or a built-in starter builder)</td>
-<td>Your description and a summary of the design</td>
-<td>Build the layout on your device</td>
 </tr>
 <tr>
 <td>Image Playground (where offered)</td>
